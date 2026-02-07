@@ -9,24 +9,20 @@ from django.contrib.auth.decorators import login_required
 
 
 def accueil(request):
-    # Cette vue renvoie simplement le fichier HTML de bienvenue
     return render(request, 'posts/accueil.html')
 
 def inscription(request):
     if request.method == "POST":
-        # 1. On récupère les données via les 'name' du HTML
         nom = request.POST.get('username')
         email = request.POST.get('email')
         mdp = request.POST.get('password')
         prenom = request.POST.get('lastname')
         nom_famille = request.POST.get('nomfamille')
 
-        # 2. Petite vérification : l'utilisateur existe-t-il déjà ?
         if User.objects.filter(username=nom).exists():
             messages.error(request, "Ce nom d'utilisateur est déjà pris. Créer l'autre")
             return render(request, 'posts/inscription.html')
 
-        # 3. Création de l'utilisateur avec mot de passe crypté
         nouvel_utilisateur = User.objects.create_user(
             username=nom,   
             email=email, 
@@ -34,14 +30,12 @@ def inscription(request):
             first_name=prenom,      
             last_name=nom_famille   
         )
-        
-        # 4. On enregistre
+
         nouvel_utilisateur.save()
         
         return redirect('se_connecter') 
 
     return render(request, 'posts/inscription.html')
-
 
 def se_connecter(request):
     if request.method == "POST":
@@ -49,7 +43,6 @@ def se_connecter(request):
         email_saisi = request.POST.get('email')
         mdp = request.POST.get('password')
 
-        # 1. Vérifier si l'utilisateur existe et si son email correspond
         try:
             utilisateur = User.objects.get(username=pseudo)
             if utilisateur.email != email_saisi:
@@ -59,7 +52,6 @@ def se_connecter(request):
             messages.error(request, "Cet utilisateur n'existe pas.")
             return render(request, 'posts/se_connecter.html')
 
-        # 2. Si l'email est correct, on vérifie le mot de passe
         user = authenticate(request, username=pseudo, password=mdp)
 
         if user is not None:
@@ -73,19 +65,18 @@ def se_connecter(request):
 from django.shortcuts import render, redirect
 
 
-@login_required # Empêche les gens non connectés de poster
+@login_required 
 def creer_posts(request):
     if request.method == "POST":
         texte = request.POST.get('contenu')
         if texte:
-            # On crée le message en liant l'utilisateur connecté (request.user)
+
             MessagePublie.objects.create(
                 contenu=texte,
                 poster=request.user
             )
             return redirect('creer_posts')
 
-    # On récupère tous les messages (le tri est géré par la classe Meta du modèle)
     tous_ses_messages = MessagePublie.objects.filter(poster=request.user)
     return render(request, 'posts/creer_posts.html', {'messages': tous_ses_messages})
 
