@@ -1,0 +1,19 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+    <a href="{% url 'liste_utilisateurs' %}" >Voir les autres utilisateurs</a>
+    <a href="{% url 'creer_posts' %}">Créer un post</a>
+    <a href="{% url 'tous_publications' %}">Publications</a>
+</nav>
+<hr>
+<h1 style="margin-top: 2vw;margin-bottom: 1vw;margin-left: 1vw;">Publications</h1>
+{% for pub in publications %}
+    <div style="border: 1px solid green;width: 35vw;margin-left: 1vw;padding: 0.5vw;margin-bottom: 0.5vw;border-radius: 0.3vw;">
+        <p><span style="color: rgb(134, 4, 58);margin-right: 15vw;font-size: 1.7vw;">{{pub.poster.username}}</span><small style="color: blue;">{{pub.date_creation}}</small></p>
+        <p style="font-family: sans-serif;font-size: 1.3vw;color: rgba(0, 0, 0, 0.836);">{{pub.contenu}}</p>
+    </div>
+{% empty %}
+<p style="color: green;margin-left: 1vw;">Aucune publication pour vos Followings</p>
+{% endfor %}
+{% endblock %}

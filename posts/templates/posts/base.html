@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Posts</title>
+</head>
+<style>
+    *{
+        padding: 0;
+        margin: 0;
+    }
+    body{
+        padding-left: 10vw;
+        padding-right: 10vw;
+        padding-top: 2vw;
+    }
+    .navbar{
+        display: flex;
+        justify-content: left;
+        align-items: center;
+        gap: 6vw;
+        margin-bottom: 1vw;
+    }
+    .navbar a{
+        text-decoration: none;
+        color: indigo;
+        font-size: 2vw;
+    }
+    .navbar a:hover{
+        color: brown;
+    }
+    input{
+        padding: 0.5vw;
+        background-color: transparent;
+        border: 0.1vw solid rgb(151, 7, 51);
+        font-size: 1.3vw;
+        border-radius: 0.3vw;
+        color: black;
+        width: 20vw;
+    }
+</style>
+<body>
+    {% block content %}
+    
+    {% endblock %}
+</body>
+</html>

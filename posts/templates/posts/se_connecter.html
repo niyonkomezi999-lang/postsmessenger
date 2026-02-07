@@ -1,0 +1,18 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<h1 style="margin-top: 2vw;margin-bottom: 1vw;margin-left: 2vw;font-size: 2.5vw;">Se connecter</h1>
+<form method="post">
+    {% csrf_token %}
+    <input type="text" name="username" placeholder="Nom d'utilisateur" required><br><br>
+    <input type="email" name="email" id="" placeholder="Email" required><br><br>
+    <input type="password" name="password" placeholder="Mot de passe" required><br><br>
+    <button type="submit" style="margin-top: 1vw;margin-left: 5.8vw;padding: 0.7vw;cursor: pointer;background-color: rgb(153, 5, 173);color: white;border: none;border-radius: 0.5vw;font-size: 1vw;">Se connecter</button>
+</form>
+{% if messages %}
+{% for message in messages %}
+<br>
+<li style="color: red; list-style: none;">{{ message }}</li>
+{% endfor %}
+{% endif %}
+{% endblock %}

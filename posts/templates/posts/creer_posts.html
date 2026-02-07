@@ -1,0 +1,27 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+<a href="{% url 'liste_utilisateurs' %}" >Voir les autres utilisateurs</a>
+<a href="{% url 'creer_posts' %}">Créer un post</a>
+<a href="{% url 'tous_publications' %}">Publications</a>
+</nav>
+<hr>
+<h1 style="margin-top: 2vw;margin-bottom: 1vw;margin-left: 1vw;align-items: center;">Création des posts</h1>
+<form method="POST" style="margin-left: 2vw;margin-bottom: 1vw;display: flex;gap: 1vw;">
+    {% csrf_token %}
+    <textarea name="contenu" placeholder="Quoi de neuf ?" style="width: 30vw;padding: 1vw;border: 0.1vw solid rgb(167, 4, 80);border-radius: 0.3vw;" required></textarea>
+    <button type="submit" style="padding: 0.3vw;height: 2vw;background-color: rgb(167, 4, 80);color: white;border: none;border-radius: 0.3vw;cursor: pointer;width: 8vw;">Publier</button>
+</form>
+
+<!-- Liste des messages pour cet utilisateur -->
+{% for msg in messages %}
+<div style="border: 1px solid green;width: 35vw;margin-left: 1vw;padding: 0.5vw;margin-bottom: 0.5vw;border-radius: 0.3vw;">
+    <!--<strong>{{ msg.poster.username }}</strong>-->
+    <small style="font-weight: 550;color: blue;">le {{ msg.date_creation|date:"d/m/Y H:i" }}</small>
+    <p style="font-family: sans-serif;font-size: 1.3vw;color: rgba(0, 0, 0, 0.836);">{{ msg.contenu }}</p>
+</div>
+{% empty %}
+<p style="color: green;">Vous n'avez aucun message pour le moment.</p>
+{% endfor %}
+{% endblock %}

@@ -1,0 +1,34 @@
+{% extends 'posts/base.html' %}
+
+{% block content %}
+<nav class="navbar">
+<a href="{% url 'liste_utilisateurs' %}" >Voir les autres utilisateurs</a>
+<a href="{% url 'creer_posts' %}">Créer un post</a>
+<a href="{% url 'tous_publications' %}">Publications</a>
+</nav>
+<hr>
+<h1 style="margin-top: 2vw;margin-bottom: 1vw;margin-left: 1vw;">Autres utilisateurs</h1>
+
+{% for user in utilisateurs %}
+    <div style="border: 1px solid green;width: 35vw;margin-left: 1vw;padding: 0.5vw;margin-bottom: 0.5vw;border-radius: 0.3vw;">
+    <p style="color: rgb(8, 63, 13);margin-bottom: 0.5vw;font-size: 1.5vw;">{{user.username}}</p> 
+    {% if user.id in abonnements %}
+    
+    <div style="display: flex;gap: 20vw;">
+    <form action="{% url 'desabone_abone' user.id %}" method="POST">
+    {% csrf_token %}
+        <button type="submit" style="background-color: rgb(172, 77, 180);border: none;border-radius: 0.3vw;color: white;padding: 0.5vw;cursor: pointer;font-size: 0.9vw;">désabonner</button>
+    </form>
+    <a href="{% url 'voir_publication' user.id %}" ><button style="background-color: rgb(151, 81, 165);border: none;border-radius: 0.3vw;color: white;padding: 0.5vw;cursor: pointer; font-size: 0.9vw;">voir ses publications</button></a>
+    </div>
+    
+    {% else %}
+    <form action="{% url 'desabone_abone' user.id %}" method="POST">
+    {% csrf_token %}
+        <button type="submit" style="background-color: blue;border: none;border-radius: 0.3vw;color: white;padding: 0.5vw;cursor: pointer;font-size: 0.9vw;">suivre</button>
+    </form>
+    {% endif %}
+    </div>
+{% endfor %}
+
+{% endblock %}
